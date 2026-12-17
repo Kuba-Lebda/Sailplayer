@@ -1,0 +1,26 @@
+{
+  "title": "SailPlayer",
+  "summary": "",
+  "description": "Simple video player for sailfishos ",
+  "version": "0.1",
+  "license": "MIT",
+  "permissions": [
+    "Documents",
+    "Downloads",
+    "Videos"
+  ],
+  "icon": {
+    "border": true,
+    "corners": [
+      "tl",
+      "br"
+    ],
+    "inner": null,
+    "letters": "SA",
+    "main": "#2a5fc9",
+    "sha256": "b6bc95d566f98962c8174a8ae21614e2eaf7d2e4259d0de647d8d5ace8cfeec3",
+    "symbol": null,
+    "symbol_size": 0.5,
+    "text": null
+  }
+}
