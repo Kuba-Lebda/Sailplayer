@@ -1,0 +1,11 @@
+[package]
+name = "sailplayer"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "sailplayer"
+crate-type = ["cdylib"]
+
+[dependencies]
+# Tu dodamy biblioteki jak dojdziemy do odtwarzania
