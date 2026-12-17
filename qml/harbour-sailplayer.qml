@@ -5,22 +5,16 @@ import "pages"
 ApplicationWindow {
   id: app
 
-  PythonHandler {
-    id: python
-  }
-
   initialPage: Component {
-    MainPage {
-    }
+    MainPage {}
   }
 
   cover: Component {
-    CoverPage {
-    }
+    CoverPage {}
   }
 
   Component.onCompleted: {
-    Qt.application.name = "kuba";
-    Qt.application.organization = "app.qml";
+    Qt.application.name = "harbour-sailplayer";
+    Qt.application.organization = "harbour";
   }
 }

@@ -1,37 +1,74 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import QtMultimedia 5.6
 
 Page {
-  id: main_page
+    id: mainPage
 
-  Connections {
-    target: python
-    onReady: {
-      python.call('backend.backend_object.hello', [], function (result) {
-        message_label.text = result;
-      });
+    SilicaFlickable {
+        anchors.fill: parent
+        contentHeight: grid.height
+
+        Column {
+            width: parent.width
+
+            PageHeader {
+                title: qsTr("SailPlayer")
+            }
+
+            Grid {
+                id: grid
+                width: parent.width
+                columns: 3
+                spacing: Theme.paddingSmall
+
+                Repeater {
+                    model: videoModel
+
+                    delegate: Item {
+                        width: (parent.width - 4 * Theme.paddingSmall) / 3
+                        height: width * 0.75
+
+                        Rectangle {
+                            anchors.fill: parent
+                            color: Theme.highlightBackgroundColor
+                            radius: Theme.paddingSmall
+
+                            Label {
+                                anchors.centerIn: parent
+                                text: model.name
+                                fontSizeMode: Text.Fit
+                                horizontalAlignment: Text.AlignHCenter
+                                color: Theme.primaryColor
+                            }
+                        }
+
+                        MouseArea {
+                            anchors.fill: parent
+                            onClicked: {
+                                pageStack.push(Qt.resolvedUrl("PlayerPage.qml"), {
+                                    videoPath: model.path
+                                })
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
-  }
 
-  SilicaFlickable {
-    anchors.fill: parent
-    contentHeight: column.height
-
-    Column {
-      id: column
-      width: parent.width
-
-      PageHeader {
-        title: qsTr("SailPlayer")
-      }
-
-      Label {
-        id: message_label
-        x: Theme.horizontalPageMargin
-        width: parent.width - 2 * x
-        wrapMode: Text.Wrap
-        text: qsTr("Loading...")
-      }
+    ListModel {
+        id: videoModel
     }
-  }
+
+    Component.onCompleted: {
+        // Tu wywołamy funkcję Rust skanującą katalog
+        // Na razie hardcoded ścieżka
+        loadVideos("/home/nemo/Videos")
+    }
+
+    function loadVideos(path) {
+        // Placeholder - tu podłączymy Rust przez C++ plugin
+        console.log("Scanning:", path)
+    }
 }
