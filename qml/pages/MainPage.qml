@@ -72,3 +72,9 @@ Page {
         console.log("Scanning:", path)
     }
 }
+
+Button {
+    text: "Test odtwarzania"
+    onClicked: pageStack.push(Qt.resolvedUrl("PlayerPage.qml"),
+        { videoPath: "file:///home/nemo/Videos/test.mp4" })
+}

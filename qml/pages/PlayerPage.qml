@@ -4,33 +4,38 @@ import QtMultimedia 5.6
 
 Page {
     id: playerPage
-    property string videoPath
+    property string videoPath: ""
 
-    Rectangle {
+    allowedOrientations: Orientation.All
+
+    Video {
+        id: video
         anchors.fill: parent
-        color: "black"
+        source: videoPath
+        autoPlay: true
+        fillMode: VideoOutput.PreserveAspectFit
 
-        Video {
-            id: videoPlayer
-            anchors.fill: parent
-            source: videoPath
-            autoPlay: true
+        onError: console.log("GStreamer error:", errorString)
+    }
 
-            onError: {
-                console.log("GStreamer error:", errorString)
-                // Tu dorobimy fallback na VLC
-            }
+    MouseArea {
+        anchors.fill: parent
+        onClicked: {
+            if (video.playbackState === MediaPlayer.PlayingState)
+                video.pause()
+            else
+                video.play()
         }
+    }
 
-        MouseArea {
-            anchors.fill: parent
-            onClicked: {
-                if (videoPlayer.playbackState === MediaPlayer.PlayingState) {
-                    videoPlayer.pause()
-                } else {
-                    videoPlayer.play()
-                }
-            }
-        }
+    // Pasek postępu
+    Slider {
+        id: seekSlider
+        anchors.bottom: parent.bottom
+        width: parent.width
+        minimumValue: 0
+        maximumValue: video.duration
+        value: video.position
+        onDownChanged: if (!down) video.seek(value)
     }
 }
