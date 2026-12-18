@@ -1,10 +1,6 @@
 TARGET = harbour-sailplayer
-TEMPLATE = lib
-CONFIG += qt plugin c++11
-QT += declarative
-
-HEADERS += src/sailplayerplugin.h
-SOURCES += src/sailplayerplugin.cpp
-
-LIBS += -Ltarget/release -lsailplayer
-DESTDIR = qml/SailPlayer
+TEMPLATE = app
+CONFIG += qt c++11 link_pkgconfig
+QT += quick declarative
+PKGCONFIG += sailfishapp
+SOURCES += src/main.cpp
