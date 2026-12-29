@@ -1,9 +1,0 @@
-{
-  "title": "SailPlayer",
-  "summary": "",
-  "description": "Simple video player for Sailfish OS",
-  "version": "0.1",
-  "license": "MIT",
-  "permissions": ["Videos", "Documents", "Downloads"],
-  "icon": null
-}

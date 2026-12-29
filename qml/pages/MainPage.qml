@@ -8,18 +8,20 @@ Page {
 
     FolderListModel {
         id: folderModel
-        folder: "file:///home/nemo/Videos"   // jak pusto: ls ~/ | grep -i wid
+        folder: "file:///home/defaultuser/Videos/Default"
         nameFilters: ["*.mp4", "*.mkv", "*.avi", "*.mov", "*.webm"]
         showDirs: false
         sortField: FolderListModel.Name
     }
 
-    SilicaFlickable {
+    SilicaGridView {
+        id: grid
         anchors.fill: parent
-        contentHeight: header.height + grid.height + Theme.paddingLarge
+        cellWidth: width / 3
+        cellHeight: cellWidth
+        model: folderModel
 
-        Column {
-            id: header
+        header: Column {
             width: parent.width
             PageHeader { title: qsTr("SailPlayer") }
             Label {
@@ -28,42 +30,51 @@ Page {
                 visible: folderModel.count === 0
                 wrapMode: Text.Wrap
                 color: Theme.secondaryHighlightColor
-                text: qsTr("Brak wideo w folderze.\nPopraw ścieżkę 'folder' w MainPage.qml")
+                text: qsTr("Brak wideo w folderze.")
             }
         }
 
-        GridView {
-            id: grid
-            anchors.top: header.bottom
-            width: parent.width
-            height: Math.max(300, folderModel.count * 130)
-            cellWidth: width / 2
-            cellHeight: cellWidth * 0.62
-            model: folderModel
-            interactive: false
+        delegate: Item {
+            width: grid.cellWidth
+            height: grid.cellHeight
 
-            delegate: Item {
-                width: grid.cellWidth
-                height: grid.cellHeight
-                Rectangle {
+            Rectangle {
+                anchors.fill: parent
+                anchors.margins: 2
+                color: "#0d0d10"
+                radius: 6
+                clip: true
+
+                Image {
                     anchors.fill: parent
-                    anchors.margins: Theme.paddingSmall
-                    color: "#0d0d10"; radius: 10
+                    source: "image://nemoThumbnail/" + filePath
+                    fillMode: Image.PreserveAspectCrop
+                    asynchronous: true
+                    sourceSize.width: grid.cellWidth      // ← nowe
+                    sourceSize.height: grid.cellHeight 
+                }
+
+                Rectangle {
+                    anchors.bottom: parent.bottom
+                    width: parent.width
+                    height: 24
+                    color: "#99000000"
                     Label {
                         anchors.centerIn: parent
-                        width: parent.width - 16
+                        width: parent.width - 8
                         text: fileName
                         elide: Text.ElideMiddle
                         horizontalAlignment: Text.AlignHCenter
-                        color: Theme.primaryColor
-                        fontSize: Theme.fontSizeTiny
+                        font.pixelSize: Theme.fontSizeExtraSmall
+                        color: "#ffffff"
                     }
                 }
-                MouseArea {
-                    anchors.fill: parent
-                    onClicked: pageStack.push(Qt.resolvedUrl("PlayerPage.qml"),
-                                              { videoPath: fileURL })
-                }
+            }
+
+            MouseArea {
+                anchors.fill: parent
+                onClicked: pageStack.push(Qt.resolvedUrl("PlayerPage.qml"),
+                                          { videoPath: fileURL })
             }
         }
     }
